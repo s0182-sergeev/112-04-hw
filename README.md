@@ -110,13 +110,11 @@ GROUP BY p.staff_id
 Нашел фильмы, которые ни разу не брали в аренду.
 
 ```
-SELECT title as 'Название фильма, которые ни разу не брали в аренду'
-FROM sakila.film
-WHERE film_id NOT IN (
-	SELECT DISTINCT i.film_id
-	FROM sakila.inventory i
-	INNER JOIN sakila.rental r ON i.inventory_id = r.inventory_id 
-					)
+SELECT f.title as 'Название фильмов, которые ни разу не брали в аренду'
+FROM sakila.film f
+	LEFT JOIN sakila.inventory i ON f.film_id = i.film_id 
+	LEFT JOIN sakila.rental r ON i.inventory_id = r.inventory_id
+WHERE r.rental_id  IS NULL
 ```
 
 ![Cкриншот 5](screenshot/screen5.png)
